@@ -355,7 +355,6 @@ footer .wrap{padding-block:24px 40px;display:flex;flex-direction:column;gap:8px}
     <h4>Suporte</h4>
     <nav>
       <a href="#duvidas" data-for="duvidas">Dúvidas frequentes <small>FAQ</small></a>
-      <a href="#pergunte" data-for="pergunte">Enviar dúvida <small>anônimo</small></a>
       <a href="#ticket" data-for="ticket">Quando abrir ticket <small>assunto</small></a>
     </nav>
   </aside>
@@ -546,15 +545,6 @@ footer .wrap{padding-block:24px 40px;display:flex;flex-direction:column;gap:8px}
       </div>
     </section>
 
-    <section class="sec" id="pergunte">
-      <div class="sec-head"><h2>Não encontrou sua dúvida?</h2><div class="tags"><span class="tag acc">Envie</span></div></div>
-      <p class="sec-sub">Escreva sua dúvida abaixo. Ela chega ao time de Comissões de forma anônima e ajuda a melhorar esta página. Não é um ticket: para um caso específico de cliente, abra ticket no W1nner.</p>
-      <form class="card q" id="duvida-form" data-k="enviar dúvida pergunta sugestão">
-        <div class="fld"><label for="duvida">Sua dúvida</label><textarea id="duvida" rows="3" maxlength="400" placeholder="Ex.: a 2ª parcela de um cliente da MAG não veio, quanto tempo devo esperar?"></textarea><small>Não coloque nome de cliente, CPF ou número de proposta.</small></div>
-        <div class="dv-row"><button type="submit" class="watch" id="duvida-btn">Enviar dúvida</button><span class="dv-ok" id="duvida-ok" hidden>Recebido. Obrigado!</span></div>
-      </form>
-    </section>
-
     <section class="sec" id="ticket">
       <div class="sec-head"><h2>Quando abrir ticket</h2><div class="tags"><span class="tag">Suporte</span></div></div>
       <p class="sec-sub">Antes de abrir, confira: o lançamento do dia 20 já saiu? Você olhou a BU certa e procurou o cliente pelo filtro Contato? Se sim, use o assunto <span class="subj">Comissões</span> e informe o nome do cliente, a seguradora e o mês do lançamento.</p>
@@ -630,7 +620,6 @@ const W1Reg=(function(){
   return {busca:(t,n)=>enviar({evento:'pergunta',pergunta:mascarar(t),resultado:n>0?'busca':'sem resposta',titulo:n+' resultado(s) na página',tema:'busca'}),
           duvida:t=>enviar({evento:'pergunta',pergunta:mascarar(t),resultado:'duvida enviada',tema:'duvida'})};
 })();
-document.getElementById('duvida-form').addEventListener('submit',e=>{e.preventDefault();const t=document.getElementById('duvida').value.trim();if(t.length<5)return;W1Reg.duvida(t);document.getElementById('duvida').value='';document.getElementById('duvida-ok').hidden=false;setTimeout(()=>{document.getElementById('duvida-ok').hidden=true;},5000);});
 
 /* busca */
 (function(){
